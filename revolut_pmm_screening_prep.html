@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revolut PMM — Screening Interview Prep</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --border: #2a2a35;
+  --accent: #7c5cfc;
+  --accent2: #00d4aa;
+  --accent3: #ff6b6b;
+  --accent4: #ffd166;
+  --text: #e8e8f0;
+  --muted: #7a7a8c;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a0d2e 50%, #0d1a1a 100%);
+  padding: 56px 40px 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 20%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent2);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  position: relative;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  position: relative;
+}
+.header h1 span { color: var(--accent); }
+.header-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.header-badge {
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.header-badge span { color: var(--accent2); }
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  gap: 2px;
+  padding: 0 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 13px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.01em;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── LAYOUT ── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 32px 100px;
+}
+
+/* ── CHAPTER ── */
+.chapter { padding-top: 52px; display: none; }
+.chapter.active { display: block; }
+
+.chapter-header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.ch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  background: rgba(124,92,252,0.1);
+  border: 1px solid rgba(124,92,252,0.25);
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.ch-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.ch-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 44px; }
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-title::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+p { margin-bottom: 12px; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; color: var(--text); }
+
+/* ── NARRATION CARD ── */
+.narration {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.nar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nar-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.nar-text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text);
+}
+.nar-text em {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 13px;
+  display: block;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── TIPS GRID ── */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.tip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.tip-icon { font-size: 15px; margin-bottom: 6px; }
+.tip-title { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.tip-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── INDIA STATS ── */
+.india-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.istat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.istat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent2);
+  line-height: 1.1;
+}
+.istat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* ── INFO BOX ── */
+.info-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.info-box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.insight .info-box-label { color: var(--accent4); }
+.insight { border-color: rgba(255,209,102,0.2); background: rgba(255,209,102,0.04); }
+
+.warning .info-box-label { color: var(--accent3); }
+.warning { border-color: rgba(255,107,107,0.2); background: rgba(255,107,107,0.04); }
+.warning .info-box { color: #ffd0d0; }
+
+.teal-box .info-box-label { color: var(--accent2); }
+.teal-box { border-color: rgba(0,212,170,0.2); background: rgba(0,212,170,0.04); }
+.teal-box .info-box { color: #b8f0e6; }
+
+/* ── Q ACCORDION ── */
+.q-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.q-block:hover { border-color: rgba(124,92,252,0.3); }
+.q-block.open { border-color: rgba(124,92,252,0.4); }
+
+.q-head {
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  transition: background 0.15s;
+  user-select: none;
+}
+.q-head:hover { background: var(--surface2); }
+
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  background: rgba(124,92,252,0.1);
+  border: 1px solid rgba(124,92,252,0.25);
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-meta { flex: 1; min-width: 0; }
+.q-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+.q-why {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.q-chevron {
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: transform 0.25s ease;
+}
+.q-block.open .q-chevron { transform: rotate(180deg); }
+
+.q-body {
+  display: none;
+  padding: 18px 20px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.q-block.open .q-body { display: block; }
+
+.a-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  margin-top: 16px;
+}
+.a-label:first-child { margin-top: 0; }
+
+.answer-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text);
+}
+.answer-box p { margin-bottom: 10px; }
+.answer-box p:last-child { margin-bottom: 0; }
+
+/* ── STAR GRID ── */
+.star-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.star-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.star-letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.star-text { font-size: 12px; color: var(--text); line-height: 1.6; }
+
+/* ── WATCH OUT ── */
+.watch-out {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(255,107,107,0.05);
+  border: 1px solid rgba(255,107,107,0.2);
+  border-radius: 8px;
+}
+.watch-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.watch-text { font-size: 13px; color: #ffd0d0; line-height: 1.6; }
+
+/* ── TABLE ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 16px 0;
+}
+th {
+  background: var(--surface2);
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+tr:hover td { background: var(--surface2); }
+.hl { color: var(--accent2); font-weight: 500; }
+
+/* ── CHAPTER NAV ── */
+.ch-nav {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 28px;
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+}
+.next-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.01em;
+}
+.next-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="header">
+  <div class="header-tag">// Revolut PMM — Screening Interview Prep Pack</div>
+  <h1>You're ready.<br>Now let's <span>prove it.</span></h1>
+  <div class="header-meta">
+    <div class="header-badge">Role: <span>Product Marketing Manager</span></div>
+    <div class="header-badge">Round: <span>Business Recruiter Screen</span></div>
+    <div class="header-badge">Built for: <span>Sakthi Ramkumar</span></div>
+    <div class="header-badge">Last updated: <span>April 2026</span></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <nav class="nav" id="mainNav">
+    <button class="nav-btn active" onclick="showChapter(0)">Tell me about yourself</button>
+    <button class="nav-btn" onclick="showChapter(1)">Revolut India context</button>
+    <button class="nav-btn" onclick="showChapter(2)">Questions 1–6</button>
+    <button class="nav-btn" onclick="showChapter(3)">Questions 7–12</button>
+    <button class="nav-btn" onclick="showChapter(4)">The 5 things to nail</button>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════ CHAPTER 0: TELL ME ABOUT YOURSELF ══════════════════ -->
+<div class="chapter active" id="ch0">
+  <div class="chapter-header">
+    <div class="ch-num">START HERE</div>
+    <div>
+      <div class="ch-title">Tell me about yourself</div>
+      <div class="ch-sub">Two versions — short for a tight screen, long for a full walkthrough. Read both out loud before the call.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="narration">
+      <div class="nar-label">// Version 1 — recruiter screen (45 seconds)</div>
+      <div class="nar-text">
+        "I've spent the last five years as the founding Product Marketing Manager for TrainerCentral — Zoho's online training platform — where I built go-to-market from scratch. That meant zero playbook, zero existing customers, zero brand in a very crowded market.
+        <br><br>
+        The work I'm most proud of: I launched the product and drove over 1,000 signups in Year 1 through positioning, channel strategy, and a sales enablement system I built from the ground up. I followed that by leading a pricing overhaul that lifted revenue by 18%, and running a retention programme that brought paid churn down from 11% to 5%. More recently, I built a competitive intelligence engine using AI that surfaced enterprise blockers our product team hadn't spotted — and that directly shaped the roadmap.
+        <br><br>
+        What draws me to Revolut is the challenge you're actually hiring for — making core financial features feel genuinely valuable to everyday people so they switch their salary account. That's a trust and messaging problem as much as a product problem. It's exactly the kind of work I want to do, at a much bigger scale."
+        <em>Target: 45–55 seconds. Pause after the last sentence and let them respond. Do not fill the silence.</em>
+      </div>
+    </div>
+
+    <div class="narration">
+      <div class="nar-label">// Version 2 — if asked "walk me through your resume" (90 seconds)</div>
+      <div class="nar-text">
+        "I'll start from where I am now and give you the arc. Currently I'm Senior PMM at Zoho Corporation, specifically for TrainerCentral — a B2B SaaS platform for online trainers and training companies. I've been there since the beginning, November 2020, so I've seen it go from zero to a real market presence.
+        <br><br>
+        Before that, I spent a year and a half at Tata Projects in infrastructure project management — which taught me rigour, cross-functional stakeholder management, and how to communicate complex technical work to non-technical audiences. Before that, I did freelance content and growth work across esports and early-stage startups.
+        <br><br>
+        But the bulk of my career story is TrainerCentral. I was the first and for a long time the only PMM, which meant I owned everything — positioning, ICP research, pricing strategy, sales enablement, campaign execution, and competitive intelligence. Some specific things I'm proud of: a GTM launch that hit 1,000 signups in year one, a pricing revamp that drove 18% revenue lift, churn reduction from 11% to 5%, a 45% improvement in MQL-to-SQL conversion, and an AI-powered CI system I built that actually changed our product roadmap.
+        <br><br>
+        What's consistent across all of it is that I work best when the brief is ambiguous and the stakes are real — building something from nothing, or fixing something broken with data and creative thinking. Which is why Revolut's India moment specifically is exciting to me — you're at a 0-to-1 inflection point in a market I understand, competing against entrenched players, with a superior product that people just don't know well enough yet."
+        <em>Target: 80–100 seconds. Use only if they explicitly ask for a full walkthrough. Version 1 is the default.</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Delivery tips</div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">✗</div>
+        <div class="tip-title">Don't read your resume</div>
+        <div class="tip-text">They've already read it. Reciting it signals you have nothing original to say. Give insight, not chronology.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">→</div>
+        <div class="tip-title">Lead with the number</div>
+        <div class="tip-text">Open with your biggest proof points immediately. 18% revenue lift. 1,000 signups. 11% to 5% churn. Numbers earn attention.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">→</div>
+        <div class="tip-title">Bridge to Revolut</div>
+        <div class="tip-text">Always close by connecting your story to Revolut's specific challenge. Makes it feel intentional, not opportunistic.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">→</div>
+        <div class="tip-title">Slow down</div>
+        <div class="tip-text">Calm articulation reads as confidence. A recruiter screen is a vibe check as much as a skills check. Don't rush.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">→</div>
+        <div class="tip-title">Say it out loud first</div>
+        <div class="tip-text">Read version 1 out loud three times before your call. You'll catch the parts that don't flow naturally and fix them before they matter.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav"><button class="next-btn" onclick="showChapter(1)">Next: Revolut India context →</button></div>
+</div>
+
+<!-- ══════════════════ CHAPTER 1: INDIA CONTEXT ══════════════════ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="ch-num">CONTEXT</div>
+    <div>
+      <div class="ch-title">Revolut India — everything you need to know</div>
+      <div class="ch-sub">India is Revolut's most strategically significant emerging market. This is what separates a prepared candidate from one who just applied broadly.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Key numbers</div>
+    <div class="india-stat-grid">
+      <div class="istat"><div class="istat-val">2021</div><div class="istat-label">First India entry with FX card</div></div>
+      <div class="istat"><div class="istat-val">350K+</div><div class="istat-label">Waitlist — largest of all 40 markets</div></div>
+      <div class="istat"><div class="istat-val">20–25M</div><div class="istat-label">India customer target by 2030</div></div>
+      <div class="istat"><div class="istat-val">$670M</div><div class="istat-label">Pledged India investment over 5 years</div></div>
+      <div class="istat"><div class="istat-val">40%</div><div class="istat-label">Global workforce to be India-based by end 2026</div></div>
+      <div class="istat"><div class="istat-val">5,500</div><div class="istat-label">Employees in India (target)</div></div>
+      <div class="istat"><div class="istat-val">92%</div><div class="istat-label">UPI market share held by PhonePe + GPay + Paytm</div></div>
+      <div class="istat"><div class="istat-val">$7B</div><div class="istat-label">India transaction volume target</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">The regulatory journey — know this cold</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">India is the only market where Revolut rebuilt their entire technology platform to comply with local regulations. That's the level of commitment here.</p>
+    <table>
+      <tr><th>Year</th><th>Milestone</th><th>What it meant</th></tr>
+      <tr><td class="hl">2021</td><td>India entry + AD II license</td><td>Multi-currency FX card and cross-border remittance only. Limited product, limited reach.</td></tr>
+      <tr><td class="hl">April 2024</td><td>RBI in-principle PPI approval</td><td>The turning point. Allowed domestic prepaid cards and wallets with UPI integration.</td></tr>
+      <tr><td class="hl">April 2025</td><td>Full RBI PPI authorization</td><td>Can now issue domestic prepaid cards and wallets with UPI. Full domestic player status.</td></tr>
+    </table>
+    <div class="info-box teal-box">
+      <div class="info-box-label">// Why this matters</div>
+      <p style="font-size:14px;line-height:1.8">The AD II license only allowed international FX. The PPI license allows Revolut to be used for daily Indian purchases — groceries, bills, local payments. Without UPI, you're invisible to 99% of Indian consumers. With it, you're competing on the same field as PhonePe and Google Pay.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">What Revolut is launching in India</div>
+    <table>
+      <tr><th>Product</th><th>Details</th></tr>
+      <tr><td class="hl">Prepaid card</td><td>With reward points on spending. Similar to global Revolut card.</td></tr>
+      <tr><td class="hl">PPI wallet</td><td>Domestic payments, UPI-linked. The key local unlock.</td></tr>
+      <tr><td class="hl">International FX card</td><td>Continuing from 2021. Core differentiation vs. local players.</td></tr>
+      <tr><td class="hl">Subscription tiers</td><td>Free, Premium, Metal planned for India.</td></tr>
+      <tr><td class="hl">Children's account</td><td>With parental controls. Planned.</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px">India CEO: <strong style="color:var(--text)">Paroma Chatterjee</strong> — IIM Lucknow, previously Airtel Money, ICICI Bank, Kotak Mahindra Bank, Lendingkart. She has called high FX fees charged by Indian banks "criminal" — deliberately provocative. It mirrors Storonsky's founding anger perfectly.</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">The competitive challenge — what makes India hard</div>
+    <p>The UPI market is one of the most concentrated in the world. PhonePe, Google Pay, and Paytm hold 92% of volume. These are entrenched, deeply local, and heavily subsidised. Revolut cannot win India by being another UPI app.</p>
+    <p>Their differentiation angle is the <strong>global-local bridge</strong> — the only app that handles your domestic UPI payments AND your international FX in one place. This is uniquely relevant for India's growing middle class travelling abroad, studying internationally, working with global companies, and sending or receiving remittances.</p>
+
+    <div class="info-box warning">
+      <div class="info-box-label">// The WhatsApp Pay cautionary tale</div>
+      <p style="font-size:14px;color:#ffd0d0;line-height:1.8">WhatsApp Pay thought its 400M Indian users would translate to UPI dominance. Regulatory friction around data localisation slowed it for years. It never broke 2% market share. Revolut explicitly addressed this by building a fully localised tech stack — showing they learned from that story.</p>
+    </div>
+
+    <div class="info-box insight">
+      <div class="info-box-label">// What to say in your interview about India</div>
+      <p style="font-size:14px;color:#fff3cc;line-height:1.8">Don't just say "India is a big market." Say: <em style="color:var(--accent4)">"Revolut's India positioning is interesting because the FX card alone isn't enough. The real opportunity is becoming the primary app for Indians who live globally — bridging domestic UPI and international money movement in one experience. The 26-year-old in Bengaluru who uses PhonePe daily but travels abroad twice a year and works with international clients — that's the ICP. That conversion is the real PMM problem."</em> That's product marketing thinking, not surface knowledge.</p>
+    </div>
+  </div>
+
+  <div class="ch-nav"><button class="next-btn" onclick="showChapter(2)">Next: Questions 1–6 →</button></div>
+</div>
+
+<!-- ══════════════════ CHAPTER 2: Q 1–6 ══════════════════ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="ch-num">QUESTIONS</div>
+    <div>
+      <div class="ch-title">Questions 1–6</div>
+      <div class="ch-sub">Experience, motivation, and craft questions. These will dominate a recruiter screening call. Click each to reveal the full answer.</div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-block open" id="q1">
+    <div class="q-head" onclick="toggleQ('q1')">
+      <div class="q-num">Q 01</div>
+      <div class="q-meta">
+        <div class="q-title">Why Revolut? Why this role, why now?</div>
+        <div class="q-why">Tests genuine motivation. They can spot a generic answer in 10 seconds. This is also a culture fit check.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// What they're actually testing</div>
+      <p style="font-size:14px">They want to know you've thought about Revolut specifically — not just that you want a PMM job at a good company. They want conviction. Revolut people are direct, ambitious, and have strong opinions. Vague enthusiasm is a red flag.</p>
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"There are three things pulling me to Revolut specifically right now.</p>
+        <p>First, the India moment. Revolut just received full PPI authorization from RBI — you're at the exact 0-to-1 inflection point in India that I've lived through at TrainerCentral. Building positioning, driving adoption, competing against entrenched incumbents with a product that's genuinely better but underknown — that's the work I know how to do.</p>
+        <p>Second, the main account challenge. The shift from travel card to primary bank is fundamentally a trust and messaging problem. Barclays and HSBC don't win because they're better products — they win because of inertia and familiarity. Breaking that requires category-level storytelling and sharp feature-level messaging working together. That's exactly the kind of PMM work I want to do at scale.</p>
+        <p>And third, the product itself. I've been tracking Revolut's feature releases, India regulatory journey, and revenue model in depth. I find what you're building genuinely interesting, not just on paper."</p>
+      </div>
+      <div class="watch-out">
+        <div class="watch-label">Never say this</div>
+        <div class="watch-text">"Revolut is a fast-growing company and I want to be part of a high-growth environment." — Every single candidate says this. It signals you have nothing specific to say about Revolut. It's the PMM equivalent of "I'm a fast learner."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block" id="q2">
+    <div class="q-head" onclick="toggleQ('q2')">
+      <div class="q-num">Q 02</div>
+      <div class="q-meta">
+        <div class="q-title">Walk me through a GTM launch you led end-to-end.</div>
+        <div class="q-why">Core PMM competency check. Insight → strategy → execution → result. Takes under 3 minutes.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// What they're testing</div>
+      <p style="font-size:14px">Strategic ownership AND execution muscle. They need to see the full arc. For Revolut PMM, they specifically want evidence you can set strategic direction AND get in the weeds — not one or the other.</p>
+      <div class="a-label">// STAR framework</div>
+      <div class="star-grid">
+        <div class="star-item">
+          <div class="star-letter">Situation</div>
+          <div class="star-text">TrainerCentral launching into a market dominated by Teachable, Thinkific, and Kajabi. No brand, no customers, no playbook. November 2020.</div>
+        </div>
+        <div class="star-item">
+          <div class="star-letter">Task</div>
+          <div class="star-text">Build and execute the 0-to-1 GTM. Define ICP, set positioning, launch the product, drive first 1,000 signups.</div>
+        </div>
+        <div class="star-item">
+          <div class="star-letter">Action</div>
+          <div class="star-text">Ran 50+ ICP interviews. Identified two distinct segments with different buying triggers. Built separate positioning for each. Channel experiments across SEO, paid, and community. Sales enablement and competitive battlecards from scratch.</div>
+        </div>
+        <div class="star-item">
+          <div class="star-letter">Result</div>
+          <div class="star-text">1,000+ signups in Year 1. Established TrainerCentral as a credible alternative to Thinkific in the SMB training segment.</div>
+        </div>
+      </div>
+      <div class="a-label">// The key insight to emphasise</div>
+      <div class="answer-box">
+        <p>"The most important decision was splitting the ICP early. We almost launched with one generic positioning — 'the all-in-one training platform' — which every competitor also claimed. Customer interviews revealed that solo trainers cared about simplicity and price, while training companies cared about white-labelling and analytics. Same product, two completely different value propositions. That one insight shaped every piece of copy, every campaign, and every sales conversation for the next year."</p>
+      </div>
+      <div class="watch-out">
+        <div class="watch-label">Delivery note</div>
+        <div class="watch-text">Stay under 3 minutes. After finishing, pause. Don't over-explain. Let them ask a follow-up if they want depth. Comfortable silence signals confidence. Rushing to fill it signals anxiety.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-block" id="q3">
+    <div class="q-head" onclick="toggleQ('q3')">
+      <div class="q-num">Q 03</div>
+      <div class="q-meta">
+        <div class="q-title">Tell me about a time you used data to change direction.</div>
+        <div class="q-why">Revolut is obsessively data-driven. They want evidence-based decisions, not intuition-based ones.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// What they're testing</div>
+      <p style="font-size:14px">Analytical rigour and intellectual honesty. Can you admit when your original hypothesis was wrong, and act on new evidence? Revolut's culture values "Think Deeper" — superficial data reading won't impress here.</p>
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"I built a competitive intelligence engine using the Claude API and VisualPing to monitor competitor product pages, pricing changes, and G2 review activity across five platforms. The system flagged a pattern I wasn't expecting — a cluster of negative reviews on competitor platforms consistently mentioned SCORM compliance. SCORM is a technical standard for enterprise learning that allows training content to be portable across different platforms.</p>
+        <p>I'd assumed enterprise buyers cared mostly about pricing and integrations. The data said they cared deeply about compliance and content portability — things they couldn't easily switch away from. I brought this signal to the product team with the full review analysis behind it. SCORM compliance moved up the roadmap as a direct result.</p>
+        <p>That's the version of data that changes things — not dashboard metrics, but insight you wouldn't have found without building a system to look for it."</p>
+      </div>
+      <div class="watch-out">
+        <div class="watch-label">Why this answer works for Revolut specifically</div>
+        <div class="watch-text">It shows you build intelligence systems, not just read reports. It shows cross-functional influence — a data insight moved the product roadmap. It shows you understand the difference between data and insight. All three are things Revolut PMMs need.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-block" id="q4">
+    <div class="q-head" onclick="toggleQ('q4')">
+      <div class="q-num">Q 04</div>
+      <div class="q-meta">
+        <div class="q-title">How do you develop messaging for a complex product?</div>
+        <div class="q-why">Core craft question. Revolut has 50+ features. They need someone who can distil complexity into clarity.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"I start with customer language, not product language. The feature team will describe what it does. My job is to find what it means to a specific person at a specific moment.</p>
+        <p>At TrainerCentral, I scraped and analysed 100 G2 reviews of our main competitor Thinkific to build the positioning and battlecard. I wasn't looking for what customers disliked — I was looking for the specific language they used to describe the problem. Words like 'I had to Zoom into my own class' or 'my students got confused navigating tools' gave me the actual human frame, not the product frame.</p>
+        <p>From there I build a message hierarchy: one core claim that's defensible and differentiated, three supporting proof points with evidence, and a set of objection responses. I test the core claim with sales — if they use it unprompted in calls, it's working. If they ignore it, it's not resonating.</p>
+        <p>For Revolut's savings vault, for example, I wouldn't lead with the interest rate. I'd lead with 'your current account is losing value every day you leave money sitting in it' — because that's the emotional truth, and the interest rate is just the proof point behind it."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-block" id="q5">
+    <div class="q-head" onclick="toggleQ('q5')">
+      <div class="q-num">Q 05</div>
+      <div class="q-meta">
+        <div class="q-title">Tell me about a time you worked cross-functionally under pressure.</div>
+        <div class="q-why">Revolut moves extremely fast. They need to know you can align people who don't report to you, quickly.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"The pricing revamp at TrainerCentral is the clearest example. We needed to restructure three subscription tiers — which simultaneously touched product, sales, finance, and customer success. Everyone had strong opinions and different priorities. Sales wanted lower prices to close deals faster. Finance wanted higher revenue per seat. Product wanted to preserve feature parity across plans.</p>
+        <p>I anchored the entire conversation around customer data, not internal opinions. I pulled willingness-to-pay signals from sales call notes, mapped feature usage against current plan tiers, and identified the specific lifecycle moments where customers churned or downgraded. With that shared evidence base, alignment became easier — because we were arguing about what customers were actually doing, not what we each assumed they'd do.</p>
+        <p>The result was an 18% revenue lift from the restructured pricing. But the more important outcome was establishing a template for how we do cross-functional alignment: evidence first, opinion second. I've used that same approach for every major decision since."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-block" id="q6">
+    <div class="q-head" onclick="toggleQ('q6')">
+      <div class="q-num">Q 06</div>
+      <div class="q-meta">
+        <div class="q-title">Tell me about a creative campaign you're proud of.</div>
+        <div class="q-why">The JD asks for "highly original ideas." They want to see creative range, not just analytical ability.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"The campaign I'm most proud of was a Chennai OOH activation we ran for TrainerCentral — out-of-home advertising, physically on the streets of Chennai. Instead of a standard product awareness approach, I created a Tamil film-style comic strip in the aesthetic of Vadivelu — a beloved Tamil comedian known for exaggerated, deeply relatable everyday frustrations. The strip dramatised the pain of running training sessions across five different tools.</p>
+        <p>It was specific, culturally rooted, and genuinely funny to anyone who'd grown up watching Tamil films. It spread organically — people photographed it and shared it without any prompting. We saw a 40% lift in direct traffic from Chennai in the weeks following the campaign.</p>
+        <p>What I took from it: the best campaigns don't explain the product. They give someone a mirror — they see themselves in it, and the product reveals itself as the answer. That principle applies whether I'm making a billboard in Chennai or writing in-app copy for a savings feature."</p>
+      </div>
+      <div class="watch-out">
+        <div class="watch-label">Why this is especially strong for Revolut India</div>
+        <div class="watch-text">Revolut India needs culturally intelligent marketing — not translated global campaigns. This answer shows you think about local context, emotional resonance, and organic amplification without a big budget. Those are exactly the skills early-stage India GTM requires.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav"><button class="next-btn" onclick="showChapter(3)">Next: Questions 7–12 →</button></div>
+</div>
+
+<!-- ══════════════════ CHAPTER 3: Q 7–12 ══════════════════ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="ch-num">QUESTIONS</div>
+    <div>
+      <div class="ch-title">Questions 7–12</div>
+      <div class="ch-sub">Revolut-specific and strategic questions. These separate candidates who researched deeply from those who didn't.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-block open" id="q7">
+    <div class="q-head" onclick="toggleQ('q7')">
+      <div class="q-num">Q 07</div>
+      <div class="q-meta">
+        <div class="q-title">What do you know about Revolut's India strategy?</div>
+        <div class="q-why">Direct knowledge test. Separates people who read a Wikipedia article from people who actually dug in.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"Revolut entered India in 2021 with an FX card for international travel and remittances — the same founding use case as their global launch. The big shift came in April 2025 when RBI granted full PPI authorization, allowing Revolut to issue domestic prepaid cards and wallets with UPI support. That transitions them from a niche FX tool to a genuine domestic payments player.</p>
+        <p>What makes India uniquely strategic — and uniquely difficult — is the UPI market. PhonePe, Google Pay, and Paytm hold about 92% of UPI volume. You cannot win India by being another UPI app. Revolut's differentiation has to be the global-local bridge: the only app where an Indian user handles their daily UPI transactions AND their international money movement — remittances, travel spending, FX — in one place.</p>
+        <p>There's also the infrastructure investment signal. Revolut pledged $670 million over five years and plans to base 40% of their global workforce in India. They localised their entire tech stack for RBI compliance — something no other market required. That's not a casual market entry. That's a decade-long bet.</p>
+        <p>The challenge I'd most want to work on: the positioning for this audience is genuinely hard. You're not talking to the NRI sending remittances — that's an easier brief. You're talking to a 26-year-old in Bengaluru who uses PhonePe daily and has never thought about FX fees. That conversion is the real PMM problem here."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-block" id="q8">
+    <div class="q-head" onclick="toggleQ('q8')">
+      <div class="q-num">Q 08</div>
+      <div class="q-meta">
+        <div class="q-title">How would you increase adoption of paid subscription plans?</div>
+        <div class="q-why">Directly tests product marketing strategy aligned to Revolut's most important commercial lever.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"I'd approach it in three stages: find the friction moment, make the cost of free visible, then reduce it at the right time.</p>
+        <p><strong>Find the friction moment.</strong> Every free user has a moment where the free plan breaks down — they hit the FX monthly limit mid-trip, they get a weekend markup they didn't expect, they see a feature locked. That moment is the upgrade trigger. I'd analyse behavioural data to find which features free users attempt most, where they hit the paywall, and what they do immediately after — upgrade, abandon, or work around it.</p>
+        <p><strong>Make the cost of staying free visible.</strong> Revolut shows you the interbank rate — but does it show you what you're losing by getting the weekend markup? I'd test in-app messaging: 'You paid £8.40 in weekend markups this month — Premium would have saved you that.' The saving is real but completely invisible. Making it visible at the right moment is the conversion lever.</p>
+        <p><strong>Seasonal and contextual triggers.</strong> Travel season is the highest-intent upgrade moment. A pre-trip nudge campaign — 'You have a trip to Japan next week, here's what your FX limit means for you' — is far more effective than a generic upgrade push. At TrainerCentral, we reduced churn from 11% to 5% using exactly this principle: intervening at the moment of highest relevance rather than on a fixed broadcast schedule."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-block" id="q9">
+    <div class="q-head" onclick="toggleQ('q9')">
+      <div class="q-num">Q 09</div>
+      <div class="q-meta">
+        <div class="q-title">What would you focus on in your first 90 days?</div>
+        <div class="q-why">Tests whether you think like a strategic operator or a task executor. Revolut wants the former.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"I'd split it into three phases with one hard rule: no output in the first 30 days.</p>
+        <p><strong>Days 1–30: understand before acting.</strong> Talk to 10 customers — not to validate hypotheses, but to hear how they talk about money, Revolut, and their alternatives. Sit with sales and support. Read every competitive intelligence report, every NPS comment, every failed campaign post-mortem. The biggest mistake a new PMM makes is coming in with solutions before understanding the problem as it actually exists inside the company.</p>
+        <p><strong>Days 30–60: audit what exists.</strong> Map the current message hierarchy — what are we saying, on which channels, to which segments? Where is it working? Where is it contradicting itself? Most companies have years of messaging accumulation with no one responsible for coherence. Finding those gaps is high-leverage early work.</p>
+        <p><strong>Days 60–90: propose one initiative with full data backing.</strong> Not a 12-month roadmap. One thing, done right, with a clear hypothesis, success metric, and rollback plan. At TrainerCentral, my first big proposal was the pricing restructure — but only after 60 days of evidence gathering. That foundation is what made the 18% lift achievable."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-block" id="q10">
+    <div class="q-head" onclick="toggleQ('q10')">
+      <div class="q-num">Q 10</div>
+      <div class="q-meta">
+        <div class="q-title">How do you handle competing priorities with limited resources?</div>
+        <div class="q-why">Revolut is resource-constrained relative to its ambitions. They want scrappy, ruthless prioritisers.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"I use impact-to-effort mapping with one modification — I always score against the north star metric, not general 'business value.' The question isn't 'which project is most impactful?' It's 'which project moves the one number that matters most right now?'</p>
+        <p>At TrainerCentral, the north star was paid plan conversion. Every content piece, every campaign, every enablement asset got scored against a single question: does this move a qualified prospect closer to a paid plan decision? Things that didn't pass that test got deprioritised regardless of how interesting they seemed.</p>
+        <p>I also use a forcing function when I'm stuck: if I had to cut this to-do list in half right now, what would I remove without hesitation? The things you'd remove last are your actual priorities. The things you'd cut quickly are probably low-signal busy work dressed up as strategy.</p>
+        <p>My team was small relative to the market we were competing in — 2 PMMs against competitors with 20-person marketing teams. Prioritisation wasn't a nice-to-have. It was survival."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-block" id="q11">
+    <div class="q-head" onclick="toggleQ('q11')">
+      <div class="q-num">Q 11</div>
+      <div class="q-meta">
+        <div class="q-title">What would you improve about Revolut's current marketing?</div>
+        <div class="q-why">Tests critical thinking about the company. The trap: being either sycophantic or recklessly critical.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// The trap</div>
+      <p style="font-size:14px">If you say "nothing, I love it all" — you look unobservant and desperate to please. If you criticise without understanding their strategy — you look arrogant and underprepared. The right move: one specific, well-reasoned critique that shows you understand their strategy, and end with what you'd do about it.</p>
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"The thing I'd push harder on is trust communication post-banking license. Revolut became a full UK bank in March 2026 with FSCS deposit protection up to £120,000. That's an enormous trust signal — and if you look at the marketing, it's mostly feature-led and bold-toned. There's very little that explicitly says 'your money here is as protected as your money at Barclays.'</p>
+        <p>For the main account strategy to work — where someone switches their salary deposit to Revolut — trust is the final barrier. You can have the best FX rates, the best savings interest, the best investment tools. But a person's salary sitting in an account requires a fundamentally different level of confidence than their holiday spending money.</p>
+        <p>I'd test a campaign that leads with the banking license as the story — not as a footnote in an FAQ page. Something that directly addresses the question every potential main account customer privately has: 'But is it actually safe?' Right now that question is answered by a help article. It should be answered by the brand."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-block" id="q12">
+    <div class="q-head" onclick="toggleQ('q12')">
+      <div class="q-num">Q 12</div>
+      <div class="q-meta">
+        <div class="q-title">Where do you see yourself in 3 years, and how does Revolut fit?</div>
+        <div class="q-why">Ambition and retention check. Revolut hires people who want to grow fast. Clock-watchers don't last.</div>
+      </div>
+      <div class="q-chevron">▼</div>
+    </div>
+    <div class="q-body">
+      <div class="a-label">// Your answer</div>
+      <div class="answer-box">
+        <p>"In three years, I want to have built and led a PMM function — not just executed within one. That means owning strategy, building a team, and being accountable to commercial outcomes at a level where I'm in the room when product bets are made.</p>
+        <p>Revolut is specifically interesting for that trajectory because of the India build. If I join at this stage — when the PPI license is new, the India customer base is still forming, the positioning is still being shaped — and I execute well, there's a real path to leading the India PMM function as it scales toward 20 million customers. That's not a generic career ambition. That's a specific 36-month narrative I can actually see from here.</p>
+        <p>I'm also motivated by the global context. Working on a product that operates in 40+ countries means whatever positioning frameworks I build get stress-tested across very different cultures and market conditions. That makes you a fundamentally better marketer, faster, than almost any other environment."</p>
+      </div>
+      <div class="watch-out">
+        <div class="watch-label">Don't say</div>
+        <div class="watch-text">"I want to be a CMO someday." It's vague and sounds rehearsed from a career advice blog. Be specific about what Revolut's trajectory actually enables for you personally. Specificity is credibility.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-nav"><button class="next-btn" onclick="showChapter(4)">Next: The 5 things to nail →</button></div>
+</div>
+
+<!-- ══════════════════ CHAPTER 4: THE 5 THINGS ══════════════════ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="ch-num">FINAL</div>
+    <div>
+      <div class="ch-title">The 5 things to nail in this call</div>
+      <div class="ch-sub">Everything else is detail. If you get these five right, you move forward.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <table>
+      <tr><th>#</th><th>What to nail</th><th>Why it matters</th><th>Your proof point</th></tr>
+      <tr>
+        <td class="hl">01</td>
+        <td><strong>You understand the main account strategy</strong></td>
+        <td>The entire JD ladders up to this one mission. If you can't articulate it, you don't understand the role.</td>
+        <td class="hl">"Converting from secondary card to primary salary account — it's a trust and switching-cost problem, not a feature problem."</td>
+      </tr>
+      <tr>
+        <td class="hl">02</td>
+        <td><strong>You have specific India knowledge</strong></td>
+        <td>You're based in Chennai. Hiring for India. If you don't know the RBI PPI story, you look lazy.</td>
+        <td class="hl">PPI license April 2025. 350K+ waitlist. $670M investment. 92% UPI concentration challenge. Global-local bridge positioning.</td>
+      </tr>
+      <tr>
+        <td class="hl">03</td>
+        <td><strong>You have commercial proof points</strong></td>
+        <td>Revolut is a high-performance company. They want people who move metrics, not manage campaigns.</td>
+        <td class="hl">18% revenue lift. 11%→5% churn. 45% MQL-to-SQL improvement. 1,000 signups Y1. 40% direct traffic lift from OOH.</td>
+      </tr>
+      <tr>
+        <td class="hl">04</td>
+        <td><strong>You can think critically about their product</strong></td>
+        <td>Sycophants don't survive at Revolut. They need people with opinions who can back them up.</td>
+        <td class="hl">"Banking license is under-marketed as a trust signal. The main account strategy needs the brand to answer 'is it safe?' — not an FAQ page."</td>
+      </tr>
+      <tr>
+        <td class="hl">05</td>
+        <td><strong>You're calm and direct</strong></td>
+        <td>The screening is as much a communication check as a skills check. Calm articulation = confidence signal.</td>
+        <td class="hl">Pause after each answer. Don't rush. Don't over-explain. Let silence exist. You've done the work — let it show.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Questions to ask them</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Always have 2–3 genuine questions ready. Questions signal curiosity and help you assess fit. Here are the right ones for this role.</p>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-title">"What does success look like in the first 6 months for this role?"</div>
+        <div class="tip-text">Forces them to define it clearly. Also tells you whether they have a plan or are still figuring it out.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title">"How does PMM collaborate with product in practice at Revolut?"</div>
+        <div class="tip-text">Reveals the real cross-functional dynamic. Does marketing lead, or does it just execute on product's brief?</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title">"What's the biggest positioning challenge for Revolut India right now?"</div>
+        <div class="tip-text">Shows you've thought about the market seriously and want to understand the real problem before proposing solutions.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-title">"What makes someone stand out in their first year as a PMM here?"</div>
+        <div class="tip-text">Recruiter-friendly question that surfaces the unwritten criteria. Whatever they say next is what they're really hiring for.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Key people to know</div>
+    <table>
+      <tr><th>Person</th><th>Role</th><th>Relevant context</th></tr>
+      <tr><td class="hl">Nik Storonsky</td><td>CEO & Co-founder</td><td>Former Credit Suisse trader. Founded Revolut from personal FX frustration. Very hands-on. 40+ direct reports.</td></tr>
+      <tr><td class="hl">Vlad Yatsenko</td><td>CTO & Co-founder</td><td>Software engineer background. Deutsche Bank, UBS. Built the original tech stack.</td></tr>
+      <tr><td class="hl">Paroma Chatterjee</td><td>CEO, Revolut India</td><td>IIM Lucknow. Ex-Airtel Money, ICICI Bank, Kotak, Lendingkart. Your potential regional leader.</td></tr>
+      <tr><td class="hl">Antoine Le Nel</td><td>Chief Growth & Marketing Officer</td><td>Leads the global team you'd be joining. Oversees "Money Possibilities" global campaign.</td></tr>
+      <tr><td class="hl">Francesca Carlesi</td><td>UK CEO</td><td>Driving the main account strategy in the UK. Quote to remember: "Making Revolut the primary bank for everybody in the UK."</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">The day-of checklist</div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">✓</div>
+        <div class="tip-title">Read Revolut's India news</div>
+        <div class="tip-text">Check for any new India announcements in the week before your call. Mentioning something recent shows live tracking.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✓</div>
+        <div class="tip-title">Say Version 1 out loud x3</div>
+        <div class="tip-text">The tell me about yourself. Out loud. Not in your head. Three times. Catch the rough parts before they matter.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✓</div>
+        <div class="tip-title">Have your 5 numbers ready</div>
+        <div class="tip-text">18%. 11→5%. 45%. 1,000. 40%. Know them cold. They should come out naturally, not read off a sheet.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✓</div>
+        <div class="tip-title">Open the Revolut app</div>
+        <div class="tip-text">If you have access. Spend 10 minutes as a user. Having a current product opinion is worth more than any research.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✓</div>
+        <div class="tip-title">Breathe before you dial</div>
+        <div class="tip-text">You've done the work. The research is in your head. The call is just a conversation. Go in calm.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- /main -->
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  Built for Sakthi Ramkumar · Revolut PMM Screening · April 2026 · Every answer grounded in real experience from TrainerCentral
+</div>
+
+<script>
+  const chapters = document.querySelectorAll('.chapter');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const progressFill = document.getElementById('progressFill');
+  const total = chapters.length;
+
+  function showChapter(idx) {
+    chapters.forEach((c, i) => c.classList.toggle('active', i === idx));
+    navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    progressFill.style.width = ((idx + 1) / total * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleQ(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  // scroll progress for current chapter
+  window.addEventListener('scroll', () => {
+    const currentIdx = [...chapters].findIndex(c => c.classList.contains('active'));
+    const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    const base = currentIdx / total;
+    const chunk = 1 / total;
+    progressFill.style.width = Math.min(100, Math.round((base + scrolled * chunk) * 100)) + '%';
+  });
+</script>
+</body>
+</html>
